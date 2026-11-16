@@ -1,6 +1,6 @@
 const form = document.getElementById("sign-up-form");
 const emailInput = form.querySelector("#email-entry");
-const emailError = form.querySelector(".entry-label.entry-label--error");
+const emailError = form.querySelector("#label-error");
 
 function showError() {
     if (emailInput.validity.valueMissing) {
@@ -10,11 +10,25 @@ function showError() {
         // If it's not an email address,
         emailError.textContent = "Valid email required";
     }
+
+    emailInput.classList.add("entry--error");
 }; 
+
+function setErrorAtts(set) {
+    if (set) {
+        emailInput.setAttribute("aria-invalid", "true");
+        emailInput.setAttribute("aria-describedby", "label-error")
+    } else {
+        emailInput.setAttribute("aria-invalid", "false");
+        emailInput.removeAttribute("aria-describedby");
+    }
+}
 
 emailInput.addEventListener("input", (e)=> {
     if (emailInput.validity.valid) {
         emailError.textContent = "";
+        emailInput.classList.remove("entry--error");
+        setErrorAtts(false);
     } else {
         showError();
     }
@@ -22,7 +36,10 @@ emailInput.addEventListener("input", (e)=> {
 
 form.addEventListener('submit', (e)=> {
     if (!emailInput.validity.valid) {
-        showError();
+        showError();     
+        setErrorAtts(true);
         e.preventDefault();
+    } else {
+        setErrorAtts(false);
     }
 });

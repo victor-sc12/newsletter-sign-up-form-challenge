@@ -3,14 +3,16 @@
 .form {
     display: flex;
     flex-direction: column;
-    gap: 1em;
     margin-block-start: 1.5em;
+
+    > :not(:last-child) {margin-block-end: .5em;}
+    > :last-child {margin-block-start: .5em;}
 
     div {
         display: flex;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: .5em;
-        margin-block-end: .5em;
+        align-content: center;
     }
 }

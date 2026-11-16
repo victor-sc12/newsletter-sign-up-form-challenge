@@ -7,7 +7,7 @@
     padding-block: 1em;
     border-radius: .5em;
     
-    &:active, &:focus-within {background-color: abstracts.$color-red;}
+    &:active, &:focus-visible {background-color: abstracts.$color-red;}
 
     @include abstracts.hover-pointer {
         &:hover {

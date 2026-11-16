@@ -2,7 +2,11 @@
 @use 'sass:map';
 
 @mixin respond-to($device) {
-    @media (min-width: map.get(bk.$breakpoints, #{$device})) {
+    @if not map.has-key(bk.$breakpoints, $device) {
+        @error "This key value '#{$device}' is not at breakpoints map"
+    }
+    
+    @media (min-width: map.get(bk.$breakpoints, $device)) {
         @content;
     }
 }

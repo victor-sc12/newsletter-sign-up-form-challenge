@@ -3,6 +3,8 @@
 .entry-label {
     font-size: abstracts.$font-size-label;
     font-weight: 700;
+
+    &--error {color: abstracts.$color-red;}
 }
 
 .entry {
@@ -13,4 +15,10 @@
     border-radius: .5em;
     border-color: abstracts.$color-grey;
     padding: 1em 0 1em 1.5em;
+    
+    &--error {
+        color: abstracts.$color-red;
+        border-color: abstracts.$color-red;
+        &:focus-visible {outline: none;}
+    }
 }

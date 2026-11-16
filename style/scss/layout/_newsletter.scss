@@ -26,15 +26,14 @@
 }
 
 .newsletter__img {
+    display: block;
     width: 100%;
 
     @include abstracts.respond-to("tablet"){
-        display: block;
         @include abstracts.content-width;
     }
 
     @include abstracts.respond-to("desktop"){
-        display: initial;
         width: 100%;
     }
 }

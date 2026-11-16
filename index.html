@@ -21,8 +21,8 @@
 
     <section class="newsletter__section newsletter__section--entry">
       <picture>
-        <source media="(width >= 608px) and (width < 904px)" srcset="/assets/images/illustration-sign-up-tablet.svg">
-        <source media="(width >= 904px)" srcset="/assets/images/illustration-sign-up-desktop.svg">
+        <source media="(width >= 38em) and (width < 56.5em)" srcset="/assets/images/illustration-sign-up-tablet.svg">
+        <source media="(width >= 56.5em)" srcset="/assets/images/illustration-sign-up-desktop.svg">
         <img class="newsletter__img" src="/assets/images/illustration-sign-up-mobile.svg" alt="Hero illustration for sign-up">
       </picture>
       
@@ -35,13 +35,11 @@
             <li class="list__item"><span>And much more!</span></li>
         </ul>
         <form id="sign-up-form" class="form" action="" novalidate>
-          <label>
-            <div>
-              <span class="entry-label">Email address</span>
-              <span class="entry-label entry-label--error" aria-live="polite"></span>
-            </div>
-            <input class="entry" id="email-entry" name="email" type="email" placeholder="email@company.com" required>
-          </label>
+          <div>
+            <label for="email-entry" class="entry-label">Email address</label>
+            <span id="label-error" class="entry-label entry-label--error" aria-live="polite"></span>
+          </div>
+          <input class="entry" id="email-entry" name="email" type="email" placeholder="email@company.com" required>
           <input class="btn" type="submit" value="Subscribe to monthly newsletter">
         </form>
       </div>
@@ -53,7 +51,7 @@
 
     <section class="newsletter__section newsletter__section--message">
         <img src="./assets/images/icon-success.svg" alt="Success Icon for success message">
-        <h2 class="newsletter__title">Thanks for subscribing!</h2>
+        <h2 class="title">Thanks for subscribing!</h2>
       <p>
         A confirmation email has been sent to ash@loremcompany.com.
         Please open it and click the button inside to confirm your subscription.

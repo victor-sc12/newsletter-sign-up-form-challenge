@@ -1,3 +1,4 @@
+@use 'base/fonts';
 @use 'base/base';
 
 @use 'components/title';
@@ -5,6 +6,6 @@
 @use 'components/form';
 @use 'components/inputs';
 @use 'components/buttons';
+@use 'components/footer';
 
 @use 'layout/newsletter';
-@use 'layout/footer';

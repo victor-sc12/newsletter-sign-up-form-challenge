@@ -1,7 +1,10 @@
 @use '../abstracts';
 
 .btn {
-    @include abstracts.font-base-roboto($color: abstracts.$color-white, $font-weight: 700);
+    @include abstracts.font-roboto(
+        $family: "bold",
+        $color: abstracts.$color-white, 
+    );
     background-color: abstracts.$color-blue-800;
     text-wrap: wrap;
     padding-block: 1em;

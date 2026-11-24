@@ -2,7 +2,7 @@
 
 .entry-label {
     font-size: abstracts.$font-size-label;
-    font-weight: 700;
+    font-family: "Roboto-Bold", sans-serif;
 
     &--error {color: abstracts.$color-red;}
 }

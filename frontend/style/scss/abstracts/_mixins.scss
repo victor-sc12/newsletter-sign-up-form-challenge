@@ -1,0 +1,42 @@
+@use './maps' as mp;
+@use 'sass:map';
+
+@mixin respond-to($device) {
+    @if not map.has-key(mp.$breakpoints, $device) {
+        $available: map.keys(mp.$breakpoints);
+        @error "Breakpoint '#{$family}' is not available. Choose one of: #{$available}.";
+    }
+    
+    @media (min-width: map.get(mp.$breakpoints, $device)) {
+        @content;
+    }
+}
+
+@mixin hover-pointer {
+    @media (hover: hover) {
+        @content;
+    }
+}
+
+@mixin content-width {
+    width: 87.2%;
+    margin-inline: auto;
+}
+
+@mixin font-roboto (
+    $family: "regular",
+    $font-size: 1rem, 
+    $color: inherit,
+    ){
+
+    @if not map.has-key(mp.$roboto-family, $family) {
+        $available: map.keys(mp.$roboto-family);
+        @error "Family '#{$family}' is not available. Choose one of: #{$available}.";
+    }
+    
+    font-family: map.get(mp.$roboto-family, $family), sans-serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "wdth" 100;
+    font-size: $font-size;
+    color: $color;
+}

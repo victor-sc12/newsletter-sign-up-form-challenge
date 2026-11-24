@@ -1,0 +1,31 @@
+@use '../abstracts';
+
+.success-msg {
+    background-color: abstracts.$color-white;
+    max-width: 30em;
+    margin-inline: auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    @include abstracts.respond-to("tablet") {
+        min-height: initial;
+        display: initial;
+        border-radius: 2.25em;
+    }
+}
+
+.success-msg__section {
+    @include abstracts.content-width;
+    min-height: 74dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    @include abstracts.respond-to("tablet") {
+        min-height: initial;
+        padding-block: 3em;
+        gap: 2em;
+    }
+}

@@ -4,12 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style/css/style.css">
-  <script defer src="/js/script.js"></script>
-  <title>Frontend Mentor | Newsletter sign-up form with success message</title>
+  <link rel="stylesheet" href="style/css/signup.css">
+  <script defer src="js/script.js"></script>
+  <title>Frontend Mentor | Newsletter sign-up</title>
 </head>
 
 <body>
@@ -17,13 +14,13 @@
   <!-- Sign-up form start -->
   <main class="newsletter">
 
-    <h1 class="sr-only">Newsletter sign-up</h1>
+    <h1 class="sr-only">Sign-up</h1>
 
     <section class="newsletter__section newsletter__section--entry">
       <picture>
-        <source media="(width >= 38em) and (width < 56.5em)" srcset="/assets/images/illustration-sign-up-tablet.svg">
-        <source media="(width >= 56.5em)" srcset="/assets/images/illustration-sign-up-desktop.svg">
-        <img class="newsletter__img" src="/assets/images/illustration-sign-up-mobile.svg" alt="Hero illustration for sign-up">
+        <source media="(width >= 38em) and (width < 56.5em)" srcset="./assets/images/illustration-sign-up-tablet.svg">
+        <source media="(width >= 56.5em)" srcset="./assets/images/illustration-sign-up-desktop.svg">
+        <img class="newsletter__img" src="./assets/images/illustration-sign-up-mobile.svg" alt="Hero illustration for sign-up">
       </picture>
       
       <div class="aux-container">
@@ -34,7 +31,7 @@
             <li class="list__item"><span>Measuring to ensure updates are a success</span></li>
             <li class="list__item"><span>And much more!</span></li>
         </ul>
-        <form id="sign-up-form" class="form" action="" novalidate>
+        <form id="sign-up-form" class="form" action="message.html" method="get" novalidate>
           <div>
             <label for="email-entry" class="entry-label">Email address</label>
             <span id="label-error" class="entry-label entry-label--error" aria-live="polite"></span>
@@ -45,20 +42,6 @@
       </div>
     </section>
 
-    <!-- Sign-up form end -->
-
-    <!-- Success message start -->
-
-    <section class="newsletter__section newsletter__section--message">
-        <img src="./assets/images/icon-success.svg" alt="Success Icon for success message">
-        <h2 class="title">Thanks for subscribing!</h2>
-      <p>
-        A confirmation email has been sent to ash@loremcompany.com.
-        Please open it and click the button inside to confirm your subscription.
-      </p>
-      <button class="btn">Dismiss message</button>
-    </section>
-    <!-- Success message end -->
   </main>
 
   <footer class="attribution">

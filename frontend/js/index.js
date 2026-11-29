@@ -2,6 +2,10 @@ const form = document.getElementById("sign-up-form");
 const emailInput = form.querySelector("#email-entry");
 const emailError = form.querySelector("#label-error");
 
+if (sessionStorage.getItem("email")) {
+    sessionStorage.removeItem("email");
+}
+
 function showError() {
     if (emailInput.validity.valueMissing) {
         // If empty
@@ -24,6 +28,34 @@ function setErrorAtts(set) {
     }
 }
 
+async function postEmail() {
+
+    const formData = new FormData(form);
+
+    const options = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json", 
+        },
+        body: JSON.stringify({email: formData.get("email")}),
+    }
+
+    try {
+        const response = await fetch("http://localhost:8000", options);
+        
+        if(!response.ok) {
+            throw new Error('Network response was not ok ' + response.statusText);
+        }
+
+        const data = await response.json(); 
+        sessionStorage.setItem("email", data.email);
+        location = "message.html";
+
+    } catch (error) {
+        console.error("An error has occurred: ", error.message);
+    }
+}
+
 emailInput.addEventListener("input", (e)=> {
     if (emailInput.validity.valid) {
         emailError.textContent = "";
@@ -35,11 +67,13 @@ emailInput.addEventListener("input", (e)=> {
 });
 
 form.addEventListener('submit', (e)=> {
+    e.preventDefault();
+    
     if (!emailInput.validity.valid) {
         showError();     
         setErrorAtts(true);
-        e.preventDefault();
     } else {
         setErrorAtts(false);
+        postEmail();
     }
 });

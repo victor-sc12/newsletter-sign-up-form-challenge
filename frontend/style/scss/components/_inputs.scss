@@ -1,8 +1,8 @@
 @use '../abstracts';
 
 .entry-label {
+    font-weight: 700;
     font-size: abstracts.$font-size-label;
-    font-family: "Roboto-Bold", sans-serif;
 
     &--error {color: abstracts.$color-red;}
 }
@@ -20,5 +20,6 @@
         color: abstracts.$color-red;
         border-color: abstracts.$color-red;
         &:focus-visible {outline: none;}
+        &:is(:autofill, :webkit-autofill) {-webkit-text-fill-color: abstracts.$color-red;}
     }
 }

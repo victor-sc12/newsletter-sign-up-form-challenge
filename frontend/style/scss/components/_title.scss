@@ -1,6 +1,8 @@
 @use '../abstracts';
 
 .title {
-    font-family: "Roboto-Bold", sans-serif;
+    font-weight: 700;
     font-size: abstracts.$font-size-heading;
+    font-optical-sizing: auto;
+    font-variation-settings: "wdth" 100;
 }

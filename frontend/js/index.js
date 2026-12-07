@@ -6,11 +6,19 @@ if (sessionStorage.getItem("email")) {
     sessionStorage.removeItem("email");
 }
 
+const emailRegExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+const isValidEmail = () => {
+    const validity = emailInput.value.length !== 0 && emailRegExp.test(emailInput.value);
+    return validity;
+};
+
 function showError() {
-    if (emailInput.validity.valueMissing) {
+    if (emailInput.value.length === 0) {
         // If empty
         emailError.textContent = "Email required";
-    } else if (emailInput.validity.typeMismatch) {
+
+    } else if (!emailRegExp.test(emailInput.value)) {
         // If it's not an email address,
         emailError.textContent = "Valid email required";
     }
@@ -18,8 +26,8 @@ function showError() {
     emailInput.classList.add("entry--error");
 }; 
 
-function setErrorAtts(set) {
-    if (set) {
+function setErrorAtts(isValid) {
+    if (!isValid) {
         emailInput.setAttribute("aria-invalid", "true");
         emailInput.setAttribute("aria-describedby", "label-error")
     } else {
@@ -57,10 +65,13 @@ async function postEmail() {
 }
 
 emailInput.addEventListener("input", (e)=> {
-    if (emailInput.validity.valid) {
+
+    const validity = isValidEmail();
+
+    if (validity) {
         emailError.textContent = "";
         emailInput.classList.remove("entry--error");
-        setErrorAtts(false);
+        setErrorAtts(validity);
     } else {
         showError();
     }
@@ -69,9 +80,11 @@ emailInput.addEventListener("input", (e)=> {
 form.addEventListener('submit', (e)=> {
     e.preventDefault();
     
-    if (!emailInput.validity.valid) {
+    const validity = isValidEmail();
+
+    if (!validity) {
         showError();     
-        setErrorAtts(true);
+        setErrorAtts(validity);
     } else {
         setErrorAtts(false);
         postEmail();

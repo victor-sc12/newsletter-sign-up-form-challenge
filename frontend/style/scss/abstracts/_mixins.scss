@@ -4,7 +4,7 @@
 @mixin respond-to($device) {
     @if not map.has-key(mp.$breakpoints, $device) {
         $available: map.keys(mp.$breakpoints);
-        @error "Breakpoint '#{$family}' is not available. Choose one of: #{$available}.";
+        @error "Breakpoint '#{$device}' is not available. Choose one of: #{$available}.";
     }
     
     @media (min-width: map.get(mp.$breakpoints, $device)) {
@@ -24,19 +24,18 @@
 }
 
 @mixin font-roboto (
-    $family: "regular",
-    $font-size: 1rem, 
+    $weight: "regular",
+    $font-size: inherit, 
     $color: inherit,
     ){
 
-    @if not map.has-key(mp.$roboto-family, $family) {
-        $available: map.keys(mp.$roboto-family);
-        @error "Family '#{$family}' is not available. Choose one of: #{$available}.";
+    @if not map.has-key(mp.$roboto-weight, $weight) {
+        $available: map.keys(mp.$roboto-weight);
+        @error "Weight '#{$weight}' is not available. Choose one of: #{$available}.";
     }
     
-    font-family: map.get(mp.$roboto-family, $family), sans-serif;
-    font-optical-sizing: auto;
-    font-variation-settings: "wdth" 100;
+    font-family: "Roboto", sans-serif;
+    font-weight: map.get(mp.$roboto-weight, $weight);
     font-size: $font-size;
     color: $color;
 }

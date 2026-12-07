@@ -11,8 +11,11 @@
 body {
     background-color: abstracts.$color-blue-700;
     margin: 0%;
+    line-height: abstracts.$line-height-body;
+
     @include abstracts.font-roboto(
-        $color: abstracts.$color-blue-800
+        $color: abstracts.$color-blue-800,
+        $font-size: abstracts.$font-size-body
     );
 
     @include abstracts.respond-to("tablet") {
@@ -23,14 +26,4 @@ body {
     }
 }
 
-// Screen readers only class
-.sr-only {
-    clip: rect(1px, 1px, 1px, 1px);
-    clip-path: inset(50%);
-    height: 1px;
-    width: 1px;
-    margin: -1px;
-    overflow: hidden;
-    padding: 0;
-    position: absolute;
-}
+form :is(input, button, select, textarea) {font: inherit;}

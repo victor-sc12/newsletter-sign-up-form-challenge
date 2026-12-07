@@ -11,7 +11,7 @@
 
     @include abstracts.respond-to("tablet") {
         min-height: initial;
-        display: initial;
+        display: block;
         border-radius: 2.25em;
     }
 }
@@ -29,3 +29,5 @@
         gap: 2em;
     }
 }
+
+.success-msg__email {font-weight: 700;}
